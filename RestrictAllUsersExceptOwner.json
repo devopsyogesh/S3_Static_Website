@@ -1,0 +1,21 @@
+{
+  "Version": "2012-10-17",
+  "Id": "RestrictBucketToIAMUsersOnly",
+  "Statement": [
+    {
+      "Sid": "AllowOwnerOnlyAccess",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::amazon-s3-demo-bucket-986232522296-ap-south-1-an/*",
+        "arn:aws:s3:::amazon-s3-demo-bucket-986232522296-ap-south-1-an"
+      ],
+      "Condition": {
+        "StringNotEquals": {
+          "aws:PrincipalArn": "arn:aws:iam::986232522296:root"
+        }
+      }
+    }
+  ]
+}
